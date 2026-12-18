@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>elea Rollout · MVZ HistoDerm Nord GmbH</title>
+<meta name="claude:search" content="Rollout-Portal für die Einführung von elea Lab in einem Pathologie-Institut. Zeigt Projektziele, einen Rollout-Fahrplan in sieben aufklappbaren Phasen mit Aufgaben, Verantwortlichkeiten und Zeiträumen in Wochen, einen Zeitplan als Balkendiagramm mit Meilensteinen, ein Schulungskonzept, Ansprechpartner und Support. Projektwebseite bzw. Kickoff-Portal im elea-Design mit Abhak-Liste für nächste Schritte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Design tokens extracted live from elea.health ===== */
+  :root{
+    --navy:#024059;         /* headline / primary text / primary buttons */
+    --teal:#73CAC4;         /* logo dots / accent */
+    --teal-tint:#EAF6F5;    /* light accent background */
+    --grad-a:#08B1EF;
+    --grad-b:#005574;
+    --gray:#66828D;         /* body / muted text */
+    --border:#E9E9E9;
+    --border-2:#EEEEEE;
+    --bg:#FFFFFF;
+    --bg-alt:#F9F9F9;
+    --black:#000000;
+    --radius-btn:10px;
+    --radius-card:16px;
+    --shadow:0 10px 30px rgba(2,64,89,0.06);
+    --maxw:1160px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Roboto',-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--navy);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;
+    color:var(--navy);background:var(--teal-tint);
+    padding:7px 14px;border-radius:100px;
+  }
+  .hero .lead, .hero .hero-actions, .hero .hero-meta{
+    animation:fadeUp .7s ease both;
+  }
+  .hero .lead{animation-delay:.08s;}
+  .hero .hero-actions{animation-delay:.16s;}
+  .hero .hero-meta{animation-delay:.24s;}
+  h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-0.01em;color:#000;}
+  h1{font-size:clamp(26px,3.8vw,46px);line-height:1.1;color:var(--navy);}
+  h1 .grad{
+    background:linear-gradient(90deg,var(--grad-a),var(--grad-b));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  @keyframes gradientShift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+  @keyframes floatBlob{
+    0%,100%{transform:translate(0,0) scale(1);}
+    33%{transform:translate(30px,-24px) scale(1.08);}
+    66%{transform:translate(-24px,18px) scale(0.95);}
+  }
+  @keyframes shimmer{
+    0%{background-position:-200% 0;}
+    100%{background-position:200% 0;}
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  h2{font-size:clamp(21px,2.5vw,32px);line-height:1.2;}
+  h3{font-size:19px;font-weight:500;color:var(--navy);}
+  p{margin:0;color:var(--gray);}
+  .lead{font-size:18px;color:var(--gray);max-width:640px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:500;font-size:16px;padding:11px 22px;border-radius:var(--radius-btn);
+    border:0.8px solid transparent;cursor:pointer;transition:all .15s ease;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--navy),var(--grad-b),var(--navy));background-size:220% auto;color:#fff;transition:background-position .5s ease,transform .15s ease,box-shadow .15s ease;}
+  .btn-primary:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 8px 20px rgba(2,64,89,0.25);}
+  .btn-secondary{background:#fff;color:var(--navy);border-color:var(--border);transition:border-color .15s ease,transform .15s ease;}
+  .btn-secondary:hover{border-color:var(--navy);transform:translateY(-2px);}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,0.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:var(--maxw);margin:0 auto;}
+  .logo{display:flex;align-items:center;}
+  .logo-svg{height:26px;width:auto;display:block;}
+  .logo-svg .dot-path{animation:dotPulse 3.2s ease-in-out infinite;transform-origin:center;}
+  @keyframes dotPulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+  .navlinks{display:flex;gap:30px;font-size:16px;font-weight:500;color:var(--navy);}
+  .navlinks a{opacity:.85;transition:opacity .15s;}
+  .navlinks a:hover{opacity:1;color:var(--grad-b);}
+  @media (max-width:860px){.navlinks{display:none;}}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;padding:76px 0 56px;}
+  .blob{
+    position:absolute;border-radius:50%;filter:blur(60px);opacity:0.55;z-index:0;pointer-events:none;
+  }
+  .blob-1{
+    width:420px;height:420px;top:-140px;right:-80px;
+    background:radial-gradient(circle at 30% 30%, var(--grad-a), transparent 70%);
+    animation:floatBlob 14s ease-in-out infinite;
+  }
+  .blob-2{
+    width:340px;height:340px;top:60px;left:-120px;
+    background:radial-gradient(circle at 60% 40%, var(--teal), transparent 70%);
+    animation:floatBlob 18s ease-in-out infinite reverse;
+  }
+  .hero .wrap{position:relative;z-index:1;}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
+  .meta-pill{
+    display:flex;align-items:center;gap:8px;
+    background:#fff;border:0.8px solid var(--border);border-radius:12px;
+    padding:10px 16px;font-size:14px;font-weight:500;color:var(--navy);box-shadow:var(--shadow);
+  }
+  .meta-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);}
+  .hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+
+  section{padding:76px 0;}
+  .section-head{max-width:none;margin-bottom:44px;}
+  .section-head p{max-width:720px;}
+  .section-head h2{margin-top:14px;color:#000;}
+  .section-head p{margin-top:14px;font-size:16.5px;}
+  .alt{background:var(--bg-alt);border-top:0.8px solid var(--border);border-bottom:0.8px solid var(--border);}
+
+  .grid{display:grid;gap:20px;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr);} .grid-2{grid-template-columns:1fr;}}
+  @media (max-width:620px){.grid-3{grid-template-columns:1fr;}}
+
+  .card{background:#fff;border:0.8px solid var(--border-2);border-radius:var(--radius-card);padding:26px 24px;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease;}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(2,64,89,0.12);}
+  .icon-badge{
+    width:42px;height:42px;border-radius:12px;background:var(--teal-tint);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:19px;
+  }
+  .card h3{margin-bottom:8px;}
+  .card p{font-size:14.5px;}
+
+  /* ===== ACCORDIONS ===== */
+  .accordion{display:flex;flex-direction:column;gap:14px;}
+  details{
+    background:#fff;border:0.8px solid var(--border-2);border-radius:var(--radius-card);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  details[open]{border-color:var(--teal);}
+  summary{
+    list-style:none;cursor:pointer;padding:22px 26px;display:flex;align-items:center;gap:16px;
+    justify-content:space-between;
+  }
+  summary::-webkit-details-marker{display:none;}
+  .sum-left{display:flex;align-items:center;gap:16px;}
+  .sum-num{
+    flex:none;width:38px;height:38px;border-radius:50%;background:var(--teal-tint);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;
+  }
+  details[open] .sum-num{background:var(--navy);color:#fff;}
+  .sum-title{font-weight:500;font-size:17px;color:var(--navy);}
+  .sum-sub{font-size:13.5px;color:var(--gray);margin-top:2px;}
+  .chevron{
+    flex:none;width:22px;height:22px;color:var(--navy);transition:transform .2s ease;
+  }
+  details[open] .chevron{transform:rotate(180deg);}
+  .acc-body{padding:0 26px 26px 26px;border-top:0.8px solid var(--border);}
+  .acc-body-inner{padding-top:18px;}
+
+  .subtask-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .subtask-list li{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+    background:var(--bg-alt);border:0.8px solid var(--border);border-radius:10px;
+    padding:12px 14px;font-size:14.5px;color:var(--navy);
+  }
+  .subtask-list li span.label{flex:1;}
+  .tag{
+    flex:none;font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;
+    padding:4px 9px;border-radius:100px;background:#fff;border:0.8px solid var(--border);color:var(--gray);
+    white-space:nowrap;
+  }
+  .tag.elea{background:var(--teal-tint);color:var(--navy);border-color:transparent;}
+  .tag.kunde{background:#FDF3E3;color:#8A5B12;border-color:transparent;}
+  .tag.beide{background:var(--navy);color:#fff;border-color:transparent;}
+
+  .callout{
+    background:var(--teal-tint);border:0.8px solid var(--border);border-radius:var(--radius-card);padding:36px;
+    margin-top:36px;
+  }
+  .callout h2{font-size:clamp(19px,2vw,24px);margin-bottom:18px;color:var(--navy);}
+  .callout-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .callout-grid.callout-grid-3{grid-template-columns:repeat(3,1fr);}
+  @media (max-width:900px){.callout-grid.callout-grid-3{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:760px){.callout-grid{grid-template-columns:1fr;}}
+  .callout-item{display:flex;gap:12px;background:#fff;border:0.8px solid var(--border);border-radius:12px;padding:16px 18px;align-items:flex-start;}
+  .callout-item .dot{
+    flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;margin-top:1px;
+  }
+  .callout-item h3{color:var(--navy);}
+  .callout-item p{color:var(--navy);opacity:.75;font-size:14px;}
+
+  /* Phase nested accordions */
+  .phase-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+  .role-accordion{display:flex;flex-direction:column;gap:10px;}
+  .role-accordion details{box-shadow:none;border-color:var(--border);}
+  .role-accordion summary{padding:14px 18px;}
+  .role-accordion .sum-title{font-size:15px;}
+  .role-accordion .sum-num{width:30px;height:30px;font-size:12px;}
+  .role-accordion .acc-body{padding:0 18px 18px 18px;}
+  .role-accordion ul{margin:0;padding-left:18px;font-size:14px;color:var(--gray);}
+  .role-accordion ul li{margin-bottom:6px;}
+  .phase-why{margin-top:6px;font-size:14.5px;color:var(--gray);background:var(--bg-alt);border-radius:12px;padding:16px 18px;}
+
+  .team-card{display:flex;gap:16px;align-items:flex-start;}
+  .avatar{
+    width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;flex:none;
+  }
+  .commlist{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:14px;}
+  .commlist li{display:flex;gap:12px;font-size:15px;color:var(--gray);}
+  .commlist li .dot2{width:7px;height:7px;border-radius:50%;background:var(--teal);margin-top:8px;flex:none;}
+
+  .support-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;}
+  @media (max-width:860px){.support-grid{grid-template-columns:1fr;}}
+  .hotline{
+    background:var(--navy);color:#fff;border-radius:var(--radius-card);padding:36px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .hotline .eyebrow{background:rgba(255,255,255,0.15);color:#fff;}
+  .hotline .num{font-size:32px;font-weight:600;margin-top:10px;}
+  .hotline .hours{margin-top:6px;font-size:14px;color:rgba(255,255,255,0.8);}
+
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .steps li{
+    display:flex;align-items:center;gap:14px;background:#fff;border:0.8px solid var(--border-2);
+    border-radius:12px;padding:15px 18px;font-size:15px;color:var(--navy);cursor:pointer;
+    box-shadow:var(--shadow);transition:opacity .15s;
+  }
+  .steps li .check{
+    flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--teal);position:relative;
+  }
+  .steps li input{position:absolute;opacity:0;width:22px;height:22px;cursor:pointer;margin:0;}
+  .steps li input:checked ~ .check{background:var(--teal);}
+  .steps li input:checked ~ .label{opacity:.5;text-decoration:line-through;}
+  .steps li .label{flex:1;transition:opacity .15s;}
+
+  footer{background:#fff;color:var(--gray);padding:56px 0 30px;border-top:0.8px solid var(--border);margin-top:20px;}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:36px;}
+  .footer-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;color:var(--navy);}
+  footer a:hover{color:var(--navy);}
+  .footer-bottom{border-top:0.8px solid var(--border);padding-top:22px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  /* ===== Timeline ===== */
+  .subtask-list li .when{flex:none;font-size:12px;font-weight:500;color:#024059;background:#E8F0F3;border:0.8px solid transparent;border-radius:100px;padding:3px 9px;white-space:nowrap;}
+  .wbar{display:block;height:4px;background:#E8F0F3;border-radius:4px;margin-top:8px;position:relative;}
+  .wbar i{display:block;height:100%;border-radius:4px;background:var(--c,#024059);}
+  #fahrplan .accordion>details:nth-child(1){--c:#024059;}
+  #fahrplan .accordion>details:nth-child(2){--c:#3E96A8;}
+  #fahrplan .accordion>details:nth-child(3){--c:#0F7F95;}
+  #fahrplan .accordion>details:nth-child(4){--c:#79B3C1;}
+  #fahrplan .accordion>details:nth-child(5){--c:#1F6F69;}
+  #fahrplan .accordion>details:nth-child(6){--c:#43A198;}
+  #fahrplan .accordion>details:nth-child(7){--c:#73CAC4;}
+
+  .gantt{background:#fff;border:0.8px solid var(--border-2);border-radius:var(--radius-card);box-shadow:var(--shadow);padding:22px 24px;overflow-x:auto;}
+  .g-in{min-width:720px;position:relative;}
+  .g-ov{position:absolute;left:244px;right:0;top:0;bottom:0;pointer-events:none;}
+  .g-ov .g-ms{position:absolute;top:50px;bottom:0;width:0;border-left:2px solid #024059;}
+  .g-ov .g-ms.live{border-left:3px solid #C4453C;}
+  .g-ov .g-ms em{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#024059;color:#fff;font:600 11px/20px Roboto,sans-serif;text-align:center;font-style:normal;margin-left:-1px;}
+  .g-ov .g-ms.live em{background:#C4453C;}
+  .ms i{flex:none;width:22px;height:22px;border-radius:50%;background:#024059;color:#fff;font:600 12px/22px Roboto,sans-serif;text-align:center;font-style:normal;}
+  .ms.live i{background:#C4453C;}
+  .g-row.g-head{padding-bottom:30px;}
+  .g-row{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center;gap:14px;padding:9px 0;border-bottom:0.8px solid var(--border);}
+  .g-row:last-child{border-bottom:none;}
+  .g-name{font-size:14px;font-weight:500;color:var(--navy);}
+  .g-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:0;}
+  .g-name small{display:block;font-weight:400;color:var(--gray);font-size:12.5px;}
+  .g-track{position:relative;height:26px;background:#F9F9F9 repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/14 - 1px),#E9E9E9 calc(100%/14 - 1px),#E9E9E9 calc(100%/14));border-radius:4px;}
+  .g-bar{position:absolute;top:5px;bottom:5px;border-radius:4px;background:var(--c,#024059);}
+  
+  .g-head .g-track{background:none;height:auto;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));font-size:11.5px;color:var(--gray);text-align:center;}
+      .ms-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px;}
+  @media (max-width:860px){.ms-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:560px){.ms-list{grid-template-columns:1fr;}}
+  .ms{display:flex;gap:12px;align-items:flex-start;background:#fff;border:0.8px solid var(--border);border-radius:12px;padding:14px 16px;}
+  .ms b{flex:none;font-size:12px;font-weight:500;color:#024059;background:#E8F0F3;border-radius:999px;padding:4px 8px;white-space:nowrap;}
+  .ms.live b{background:#FBE4E4;color:#C4453C;}
+  .ms.live{border-color:#C4453C;}
+  .ms span{font-size:14px;color:var(--navy);}
+  body{overflow-x:clip;}
+  @media (max-width:760px){.callout-grid.callout-grid-3{grid-template-columns:minmax(0,1fr);}}
+  .callout-item>div{min-width:0;}
+  @media (max-width:620px){.subtask-list li{flex-wrap:wrap;gap:8px;}.subtask-list li span.label{flex:1 1 100%;}}
+  .subtask-list li .tag{min-width:112px;text-align:center;}
+  .subtask-list li .when{min-width:96px;text-align:center;}
+  .note{font-size:13.5px;color:var(--gray);margin-top:16px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#ueberblick" class="logo" aria-label="elea">
+      <svg class="logo-svg" width="107" height="40" viewBox="0 0 107 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30.7764 14.6064C33.0162 14.6064 34.8366 15.0335 36.3965 15.8867C37.9565 16.74 39.1499 17.9736 39.9766 19.5869C40.8032 21.2002 41.2168 23.1004 41.2168 25.2871V26.5273H26.3584C26.4484 27.3369 26.6392 28.0301 26.9365 28.6064C27.3632 29.4331 27.9568 30.0401 28.7168 30.4268C29.4768 30.8134 30.3101 31.0068 31.2168 31.0068C31.9899 31.0068 32.6631 30.8935 33.2363 30.667C33.8097 30.4403 34.2839 30.1204 34.6572 29.707C35.0304 29.2938 35.2837 28.847 35.417 28.3672H41.0967C40.8567 29.7804 40.3103 31.0471 39.457 32.167C38.6037 33.287 37.47 34.1666 36.0566 34.8066C34.6433 35.4466 32.99 35.7666 31.0967 35.7666C28.7767 35.7666 26.8168 35.3201 25.2168 34.4268C23.6168 33.5334 22.3833 32.2865 21.5166 30.6865C20.6501 29.0866 20.2168 27.2468 20.2168 25.167C20.2168 23.087 20.6304 21.2537 21.457 19.667C22.2836 18.0804 23.4834 16.8406 25.0566 15.9473C26.6299 15.054 28.5366 14.6065 30.7764 14.6064ZM65.2959 14.6064C67.5355 14.6065 69.3552 15.0336 70.915 15.8867C72.475 16.74 73.6685 17.9736 74.4951 19.5869C75.3218 21.2002 75.7354 23.1004 75.7354 25.2871V26.5273H60.877C60.967 27.3369 61.1577 28.0301 61.4551 28.6064C61.8817 29.4331 62.4754 30.0401 63.2354 30.4268C63.9953 30.8134 64.8287 31.0068 65.7354 31.0068C66.5087 31.0068 67.1825 30.8937 67.7559 30.667C68.3291 30.4403 68.8025 30.1203 69.1758 29.707C69.549 29.2938 69.8022 28.8471 69.9355 28.3672H75.6152C75.3752 29.7804 74.8289 31.0471 73.9756 32.167C73.1223 33.287 71.9885 34.1666 70.5752 34.8066C69.1619 35.4466 67.5085 35.7666 65.6152 35.7666C63.2953 35.7666 61.3353 35.3201 59.7354 34.4268C58.1354 33.5334 56.9018 32.2865 56.0352 30.6865C55.1687 29.0866 54.7354 27.2468 54.7354 25.167C54.7354 23.087 55.1489 21.2537 55.9756 19.667C56.8022 18.0804 58.002 16.8406 59.5752 15.9473C61.1485 15.0539 63.0559 14.6064 65.2959 14.6064ZM87.2158 14.6064C88.5489 14.6065 89.7221 14.8668 90.7354 15.3867C91.7486 15.9067 92.5892 16.6331 93.2559 17.5664C93.4114 17.7842 93.5572 18.0123 93.6953 18.249V15.0068H99.5752V35.2871H93.6953V32.1475C93.1796 33.0306 92.5406 33.7641 91.7754 34.3467C90.6022 35.2399 89.1224 35.6864 87.3359 35.6865C86.0028 35.6865 84.7823 35.4405 83.6758 34.9473C82.5692 34.454 81.6154 33.7337 80.8154 32.7871C80.0154 31.8404 79.3951 30.7201 78.9551 29.4268C78.5151 28.1335 78.2959 26.7002 78.2959 25.127C78.2959 23.0203 78.6684 21.1798 79.415 19.6064C80.1617 18.0332 81.2091 16.8067 82.5557 15.9268C83.9023 15.0468 85.4559 14.6064 87.2158 14.6064ZM51.1357 35.2871H44.8154V5.04688H51.1357V35.2871ZM89.0557 19.5664C88.2024 19.5664 87.4492 19.7805 86.7959 20.207C86.1426 20.6337 85.6354 21.2602 85.2754 22.0869C84.9154 22.9136 84.7354 23.927 84.7354 25.127C84.7354 26.3268 84.9155 27.3466 85.2754 28.1865C85.6354 29.0265 86.1426 29.6664 86.7959 30.1064C87.4492 30.5464 88.2024 30.7666 89.0557 30.7666C89.9356 30.7666 90.7022 30.5464 91.3555 30.1064C92.0087 29.6664 92.515 29.0264 92.875 28.1865C93.235 27.3466 93.415 26.3269 93.415 25.127C93.415 24.2203 93.3152 23.4199 93.1152 22.7266C92.9153 22.0336 92.6156 21.4538 92.2158 20.9873C91.8159 20.5207 91.3558 20.1668 90.8359 19.9268C90.316 19.6868 89.7222 19.5664 89.0557 19.5664ZM30.9766 18.9268C30.0967 18.9268 29.3033 19.1274 28.5967 19.5273C27.8902 19.9273 27.3303 20.5603 26.917 21.4268C26.7086 21.8637 26.5535 22.3773 26.4502 22.9668H35.5303C35.4311 22.4049 35.2748 21.8981 35.0566 21.4473C34.6566 20.6206 34.1103 19.9931 33.417 19.5664C32.7237 19.1398 31.9099 18.9268 30.9766 18.9268ZM65.4951 18.9268C64.6153 18.9268 63.8218 19.1274 63.1152 19.5273C62.4088 19.9273 61.8488 20.5603 61.4355 21.4268C61.2271 21.8637 61.0721 22.3773 60.9688 22.9668H70.0488C69.9497 22.4049 69.7933 21.8982 69.5752 21.4473C69.1752 20.6206 68.6289 19.9931 67.9355 19.5664C67.2422 19.1398 66.4284 18.9268 65.4951 18.9268Z" fill="#024059"/>
+        <path class="dot-path" d="M15.1124 21.3481C15.5777 20.6215 16.544 20.4092 17.2706 20.8744C17.9972 21.3397 18.2093 22.306 17.7443 23.0326C17.2789 23.7593 16.3117 23.9716 15.5851 23.5063C14.8587 23.0409 14.6472 22.0746 15.1124 21.3481ZM7.56945 17.8754C8.46809 16.4717 10.3358 16.0627 11.7384 16.9623C13.1424 17.861 13.5525 19.7296 12.6525 21.1323C11.7537 22.5361 9.88513 22.9453 8.48253 22.0453C7.07863 21.1466 6.66947 19.278 7.56945 17.8754ZM14.9191 14.1235C15.8178 12.7198 17.6855 12.3106 19.088 13.2104C20.492 14.109 20.901 15.9767 20.0011 17.3793C19.1024 18.7833 17.2348 19.1933 15.8321 18.2934C14.4281 17.3947 14.0191 15.5261 14.9191 14.1235ZM8.10656 9.76116C9.00522 8.35716 10.8738 7.94807 12.2765 8.84807C13.6802 9.7468 14.0894 11.6145 13.1896 13.017C12.2909 14.421 10.4233 14.83 9.02062 13.9301C7.61667 13.0315 7.20669 11.1638 8.10656 9.76116ZM21.8243 11.3647C22.2897 10.6384 23.256 10.4269 23.9825 10.892C24.7091 11.3573 24.9214 12.3236 24.4562 13.0502C23.9909 13.7768 23.0246 13.9889 22.298 13.5239C21.5713 13.0585 21.359 12.0913 21.8243 11.3647ZM15.4161 5.62346C16.3148 4.21974 18.1825 3.81072 19.5851 4.71038C20.9889 5.60895 21.3988 7.47671 20.4991 8.87932C19.6005 10.2833 17.7319 10.6934 16.3292 9.79338C14.9253 8.89469 14.5161 7.02609 15.4161 5.62346Z" fill="#73CAC4"/>
+      </svg>
+    </a>
+    <nav class="navlinks">
+      <a href="#ueberblick">Überblick</a>
+      <a href="#fahrplan">Rollout-Fahrplan</a>
+      <a href="#zeitplan">Zeitplan</a>
+      <a href="#schulung">Schulungskonzept</a>
+      <a href="#team">Team</a>
+      <a href="#support">Support</a>
+    </nav>
+    <a href="mailto:sven@elea.health" class="btn btn-secondary">Ansprechpartner</a>
+  </div>
+</header>
+
+<section class="hero" id="ueberblick">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="wrap">
+    <span class="eyebrow">Rollout-Portal · MVZ HistoDerm Nord GmbH</span>
+    <h1 style="margin-top:20px;">Willkommen bei Ihrer <span class="grad">elea Rollout-Reise.</span></h1>
+    <p class="lead" style="margin-top:20px;">
+      Wir gestalten gemeinsam die Einführung von elea in Ihrem Institut – vom Probeneingang
+      bis zur vollständigen Fallabrechnung. Diese Seite begleitet Sie durch alle Phasen:
+      Fahrplan, Checkliste, Schulungskonzept und Ihr Ansprechpartner-Team – alles an einem Ort.
+      Klicken Sie auf die einzelnen Punkte, um Details aufzuklappen.
+    </p>
+    <div class="hero-actions">
+      <a href="#fahrplan" class="btn btn-primary">Rollout-Fahrplan ansehen</a>
+      <a href="#schulung" class="btn btn-secondary">Schulungskonzept</a>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-pill"><span class="dot"></span> Kick-off: t.b.d.</div>
+      <div class="meta-pill"><span class="dot"></span> Projekt Manager: Sven Ernst</div>
+      <div class="meta-pill"><span class="dot"></span> Produkt: elea Lab</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="callout">
+      <span class="eyebrow">Zielsetzung &amp; Projektumfang</span>
+      <h2 style="margin-top:16px;">Eine vollständige Laborführung – von der Probe bis zur Abrechnung.</h2>
+      <p style="color:var(--navy);opacity:.75;margin-top:14px;margin-bottom:28px;max-width:680px;">
+        Ziel des Projekts ist die vollständige Abbildung Ihres Pathologie-Labors in elea:
+        beginnend beim Probeneingang bis zur vollständigen Fallabrechnung. Dafür passen wir
+        bestehende Prozesse gemeinsam an und optimieren sie entlang des kompletten Workflows.
+      </p>
+      <div class="callout-grid callout-grid-3">
+        <div class="callout-item"><div class="dot">🧪</div><div><h3 style="font-size:15px;margin-bottom:4px;">Prozess-Adaption</h3><p>Anpassung &amp; Optimierung Ihrer bestehenden Abläufe sowie Abbildung aller Detail-Schritte in elea.</p></div></div>
+        <div class="callout-item"><div class="dot">🖨️</div><div><h3 style="font-size:15px;margin-bottom:4px;">Peripheriegeräte</h3><p>Integration aller Geräte – u. a. OT-Drucker, Kapsel-Drucker, Färbeautomaten und OT-Scanner.</p></div></div>
+        <div class="callout-item"><div class="dot">🤖</div><div><h3 style="font-size:15px;margin-bottom:4px;">KI-unterstützter Workflow</h3><p>Strukturierter Falldurchlauf und zügige Befunderstellung durch KI-Unterstützung.</p></div></div>
+        <div class="callout-item"><div class="dot">🔗</div><div><h3 style="font-size:15px;margin-bottom:4px;">Schnittstellen</h3><p>Anbindung aller internen und externen Schnittstellen – u. a. zu Einsendern und Kliniken.</p></div></div>
+        <div class="callout-item"><div class="dot">💶</div><div><h3 style="font-size:15px;margin-bottom:4px;">Abrechnung</h3><p>Abbildung des Abrechnungsprozesses für KVDT, BG, Privat- und Sammelabrechnungen.</p></div></div>
+        <div class="callout-item"><div class="dot">📦</div><div><h3 style="font-size:15px;margin-bottom:4px;">Altdatenmigration</h3><p>Übernahme relevanter Bestandsdaten aus Ihrem bisherigen LIS in elea.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fahrplan">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ihr Rollout-Fahrplan &amp; Checkliste</span>
+      <h2>Sieben Phasen bis zum Go-Live.</h2>
+      <p>Klicken Sie auf eine Phase, um alle zugehörigen Aufgaben und Verantwortlichkeiten zu sehen.</p>
+    </div>
+
+    <div class="accordion">
+
+      <details open>
+        <summary>
+          <div class="sum-left"><div class="sum-num">1</div><div><div class="sum-title">Kick-off &amp; Grundlagen</div><div class="sum-sub">4 Aufgaben · Woche 1–3</div></div></div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="acc-body"><div class="acc-body-inner">
+          <ul class="subtask-list">
+            <li data-w="1-1"><span class="label">Ansprechpartner mit Kontaktdaten (Projektleitung, IT, Laborleitung, etc.)<span class="wbar"><i style="margin-left:0.00%;width:7.14%"></i></span></span><span class="when">Woche 1</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="1-2"><span class="label">Kick-off Termin mit der IT<span class="wbar"><i style="margin-left:0.00%;width:14.29%"></i></span></span><span class="when">Woche 1–2</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="1-2"><span class="label">Begehung der Standorte (inkl. Workflow Wareneingang bis Befundübermittlung &amp; Abrechnung)<span class="wbar"><i style="margin-left:0.00%;width:14.29%"></i></span></span><span class="when">Woche 1–2</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="3-3"><span class="label">Go/No-Go- &amp; Abbruchkriterien schriftlich definieren – Readiness-Entscheidung spätestens 1 Woche vor Go-Live<span class="wbar"><i style="margin-left:14.29%;width:7.14%"></i></span></span><span class="when">Woche 3</span><span class="tag beide">Kunde &amp; elea</span></li>
+          </ul>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left"><div class="sum-num">2</div><div><div class="sum-title">elea Hardware &amp; Peripheriegeräte</div><div class="sum-sub">11 Aufgaben · Woche 1–11</div></div></div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="acc-body"><div class="acc-body-inner">
+          <ul class="subtask-list">
+            <li data-w="1-2"><span class="label">Anzahl iPads mit/ohne Modem (je Standort)<span class="wbar"><i style="margin-left:0.00%;width:14.29%"></i></span></span><span class="when">Woche 1–2</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="1-2"><span class="label">Anzahl Tastaturen (je Standort)<span class="wbar"><i style="margin-left:0.00%;width:14.29%"></i></span></span><span class="when">Woche 1–2</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="1-3"><span class="label">Ggf. externe Handscanner (je Standort)<span class="wbar"><i style="margin-left:0.00%;width:21.43%"></i></span></span><span class="when">Woche 1–3</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="1-3"><span class="label">Ggf. externe Mikrofone (je Standort)<span class="wbar"><i style="margin-left:0.00%;width:21.43%"></i></span></span><span class="when">Woche 1–3</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="6-8"><span class="label">elea Hardware einrichten<span class="wbar"><i style="margin-left:35.71%;width:21.43%"></i></span></span><span class="when">Woche 6–8</span><span class="tag elea">elea</span></li>
+            <li data-w="4-9"><span class="label">Netzwerkzugang für elea iPads<span class="wbar"><i style="margin-left:21.43%;width:42.86%"></i></span></span><span class="when">Woche 4–9</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="7-11"><span class="label">Unterstütztes Geräte-Setup je Arbeitsplatz festgelegt (z. B. fester PC am Zuschnitt)<span class="wbar"><i style="margin-left:42.86%;width:35.71%"></i></span></span><span class="when">Woche 7–11</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="1-3"><span class="label">Raumplan &amp; Geräte-Übersicht (Drucker, Färbemaschinen etc.)<span class="wbar"><i style="margin-left:0.00%;width:21.43%"></i></span></span><span class="when">Woche 1–3</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="9-11"><span class="label">Kapsel-, OT- &amp; Label-Drucker integrieren und testen<span class="wbar"><i style="margin-left:57.14%;width:21.43%"></i></span></span><span class="when">Woche 9–11</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="9-11"><span class="label">Färbemaschinen, Dokumenten- &amp; Slidescanner integrieren und testen<span class="wbar"><i style="margin-left:57.14%;width:21.43%"></i></span></span><span class="when">Woche 9–11</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="10-11"><span class="label">Drucker &amp; Verbrauchsmaterial vollständig vorhanden – Label-Testdruck validiert<span class="wbar"><i style="margin-left:64.29%;width:14.29%"></i></span></span><span class="when">Woche 10–11</span><span class="tag beide">Kunde &amp; elea</span></li>
+          </ul>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left"><div class="sum-num">3</div><div><div class="sum-title">HL7- &amp; elektronische Schnittstellen</div><div class="sum-sub">7 Aufgaben · Woche 1–11</div></div></div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="acc-body"><div class="acc-body-inner">
+          <ul class="subtask-list">
+            <li data-w="1-2"><span class="label">Über HL7 angebundene Kliniken definieren<span class="wbar"><i style="margin-left:0.00%;width:14.29%"></i></span></span><span class="when">Woche 1–2</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="2-3"><span class="label">Kontakt zu IT-Ansprechpartnern je Klinik herstellen (Intro-Mail &amp; Termin)<span class="wbar"><i style="margin-left:7.14%;width:14.29%"></i></span></span><span class="when">Woche 2–3</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="3-5"><span class="label">Je Klinik: Kick-off zu Nachrichtentypen, Beispielnachrichten, Testumgebung etc.<span class="wbar"><i style="margin-left:14.29%;width:21.43%"></i></span></span><span class="when">Woche 3–5</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="4-10"><span class="label">Je Klinik: HL7-Schnittstelle implementieren &amp; testen<span class="wbar"><i style="margin-left:21.43%;width:50.00%"></i></span></span><span class="when">Woche 4–10</span><span class="tag elea">elea</span></li>
+            <li data-w="9-9"><span class="label">Harte Schnittstellen-Deadline vor dem Schulungstermin – offene Punkte danach = Go-Blocker<span class="wbar"><i style="margin-left:57.14%;width:7.14%"></i></span></span><span class="when">Woche 9</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="9-9"><span class="label">Erfolgreicher E2E-Test (echter Testauftrag ORM + Testbefund ORU) vor der Anwenderschulung<span class="wbar"><i style="margin-left:57.14%;width:7.14%"></i></span></span><span class="when">Woche 9</span><span class="tag elea">elea</span></li>
+            <li data-w="6-11"><span class="label">Weitere Wege der Beauftragung &amp; Befundübermittlung konfigurieren (LDT, KIM, Portal, E-Mail, FAX)<span class="wbar"><i style="margin-left:35.71%;width:42.86%"></i></span></span><span class="when">Woche 6–11</span><span class="tag beide">Kunde &amp; elea</span></li>
+          </ul>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left"><div class="sum-num">4</div><div><div class="sum-title">Kundenspezifische Konfiguration</div><div class="sum-sub">5 Aufgaben · Woche 2–11</div></div></div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="acc-body"><div class="acc-body-inner">
+          <ul class="subtask-list">
+            <li data-w="2-6"><span class="label">Probenkonfigurationen, Textbausteine, Einsenderstammdaten (inkl. Templates)<span class="wbar"><i style="margin-left:7.14%;width:35.71%"></i></span></span><span class="when">Woche 2–6</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="2-5"><span class="label">Konfigurationen für Prozesse abfragen und ggf. anpassen (Labor-, Review-Prozesse, Befundlayout)<span class="wbar"><i style="margin-left:7.14%;width:28.57%"></i></span></span><span class="when">Woche 2–5</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="4-9"><span class="label">Implementieren der Konfigurationen in der elea App<span class="wbar"><i style="margin-left:21.43%;width:42.86%"></i></span></span><span class="when">Woche 4–9</span><span class="tag elea">elea</span></li>
+            <li data-w="9-10"><span class="label">Konfiguration gemeinsam mit dem Kunden durchgehen &amp; formal abnehmen<span class="wbar"><i style="margin-left:57.14%;width:14.29%"></i></span></span><span class="when">Woche 9–10</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="10-11"><span class="label">Default-Einstellungen aktiv prüfen: Befund-Freigabe-Workflow, Standardfärbung, benötigte Module<span class="wbar"><i style="margin-left:64.29%;width:14.29%"></i></span></span><span class="when">Woche 10–11</span><span class="tag elea">elea</span></li>
+          </ul>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left"><div class="sum-num">5</div><div><div class="sum-title">Abrechnung</div><div class="sum-sub">4 Aufgaben · Woche 3–11</div></div></div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="acc-body"><div class="acc-body-inner">
+          <ul class="subtask-list">
+            <li data-w="3-3"><span class="label">Kick-off Termin mit Abrechnungs-Verantwortlichen<span class="wbar"><i style="margin-left:14.29%;width:7.14%"></i></span></span><span class="when">Woche 3</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="3-5"><span class="label">Schnittstellen zu Abrechnungspartnern definieren (z. B. PVS)<span class="wbar"><i style="margin-left:14.29%;width:21.43%"></i></span></span><span class="when">Woche 3–5</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="5-9"><span class="label">Konfigurieren der Schnittstellen<span class="wbar"><i style="margin-left:28.57%;width:35.71%"></i></span></span><span class="when">Woche 5–9</span><span class="tag elea">elea</span></li>
+            <li data-w="4-11"><span class="label">Abrechnungs-Workflow abfragen und ggf. anpassen<span class="wbar"><i style="margin-left:21.43%;width:57.14%"></i></span></span><span class="when">Woche 4–11</span><span class="tag beide">Kunde &amp; elea</span></li>
+          </ul>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left"><div class="sum-num">6</div><div><div class="sum-title">Altdatenmigration</div><div class="sum-sub">6 Aufgaben · Woche 1–14</div></div></div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="acc-body"><div class="acc-body-inner">
+          <ul class="subtask-list">
+            <li data-w="1-3"><span class="label">Beauftragen des bisherigen LIS-Anbieters bzgl. Datenmigration<span class="wbar"><i style="margin-left:0.00%;width:21.43%"></i></span></span><span class="when">Woche 1–3</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="2-4"><span class="label">Kontakt zu Ansprechpartnern bzgl. Datenmigration herstellen<span class="wbar"><i style="margin-left:7.14%;width:21.43%"></i></span></span><span class="when">Woche 2–4</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="5-5"><span class="label">Zeitraum für die 1. Migrationswelle definieren<span class="wbar"><i style="margin-left:28.57%;width:7.14%"></i></span></span><span class="when">Woche 5</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="10-10"><span class="label">Freigabe der Datenmigration über Testumgebung<span class="wbar"><i style="margin-left:64.29%;width:7.14%"></i></span></span><span class="when">Woche 10</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="14-14"><span class="label">Zeitpunkt für die finale Migrationswelle definieren<span class="wbar"><i style="margin-left:92.86%;width:7.14%"></i></span></span><span class="when">Woche 14</span><span class="tag kunde">Kunde</span></li>
+            <li data-w="6-12"><span class="label">Umsetzen der Datenmigration<span class="wbar"><i style="margin-left:35.71%;width:50.00%"></i></span></span><span class="when">Woche 6–12</span><span class="tag elea">elea</span></li>
+          </ul>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left"><div class="sum-num">7</div><div><div class="sum-title">Schulung &amp; Go-Live</div><div class="sum-sub">9 Aufgaben · Woche 9–14</div></div></div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="acc-body"><div class="acc-body-inner">
+          <ul class="subtask-list">
+            <li data-w="9-11"><span class="label">Detail-Go-Live-Planung gemäß Standorten, Abrechnungsmodalitäten etc.<span class="wbar"><i style="margin-left:57.14%;width:21.43%"></i></span></span><span class="when">Woche 9–11</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="10-11"><span class="label">Basis- und rollenspezifische Schulungen vor Ort<span class="wbar"><i style="margin-left:64.29%;width:14.29%"></i></span></span><span class="when">Woche 10–11</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="10-12"><span class="label">Ggf. Schulungen der Einsender<span class="wbar"><i style="margin-left:64.29%;width:21.43%"></i></span></span><span class="when">Woche 10–12</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="12-13"><span class="label">Vorbereiten &amp; Begleiten des Go-Live vor Ort<span class="wbar"><i style="margin-left:78.57%;width:14.29%"></i></span></span><span class="when">Woche 12–13</span><span class="tag elea">elea</span></li>
+            <li data-w="14-14"><span class="label">Übergabe Support an das elea Customer Success Team<span class="wbar"><i style="margin-left:92.86%;width:7.14%"></i></span></span><span class="when">Woche 14</span><span class="tag elea">elea</span></li>
+            <li data-w="10-10"><span class="label">Komplettdurchlauf A–Z an jedem Arbeitsplatz mit den benannten Key-User – spätestens 2 Wochen vor GoLive<span class="wbar"><i style="margin-left:64.29%;width:7.14%"></i></span></span><span class="when">Woche 10</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="9-10"><span class="label">Schulungsunterlagen / E-Learning aktuell (Versionsstand geprüft)<span class="wbar"><i style="margin-left:57.14%;width:14.29%"></i></span></span><span class="when">Woche 9–10</span><span class="tag elea">elea</span></li>
+            <li data-w="11-11"><span class="label">Anwender-Akzeptanz &amp; Bereitschaft bestätigt<span class="wbar"><i style="margin-left:71.43%;width:7.14%"></i></span></span><span class="when">Woche 11</span><span class="tag beide">Kunde &amp; elea</span></li>
+            <li data-w="9-11"><span class="label">Launch-kritische Tickets als Blocker markiert &amp; abgearbeitet<span class="wbar"><i style="margin-left:57.14%;width:21.43%"></i></span></span><span class="when">Woche 9–11</span><span class="tag elea">elea</span></li>
+          </ul>
+        </div></div>
+      </details>
+
+    </div>
+
+    <div class="callout">
+      <span class="eyebrow">Kritische Erfolgsfaktoren</span>
+      <h2 style="margin-top:16px;">Diese Punkte entscheiden über einen reibungslosen Go-Live.</h2>
+      <div class="callout-grid">
+        <div class="callout-item"><div class="dot">✓</div><p>Go/No-Go- &amp; Abbruchkriterien schriftlich definiert – Readiness-Entscheidung spätestens 1 Woche vor Go-Live.</p></div>
+        <div class="callout-item"><div class="dot">✓</div><p>Harte Schnittstellen-Deadline vor dem Schulungstermin – offene Punkte danach gelten als Go-Blocker.</p></div>
+        <div class="callout-item"><div class="dot">✓</div><p>Erfolgreicher End-to-End-Test vor der Anwenderschulung.</p></div>
+        <div class="callout-item"><div class="dot">✓</div><p>Komplettdurchlauf A–Z an jedem Arbeitsplatz mit jedem User – spätestens eine Woche vor Go-Live.</p></div>
+        <div class="callout-item"><div class="dot">✓</div><p>Drucker &amp; Verbrauchsmaterial vollständig vorhanden, Label-Testdruck validiert.</p></div>
+        <div class="callout-item"><div class="dot">✓</div><p>Anwender-Akzeptanz bestätigt, launch-kritische Tickets abgearbeitet.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="zeitplan">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Zeitlicher Ablauf</span>
+      <h2>Rund 12 Wochen vom Kick-off bis zum Go-Live.</h2>
+      <p>Die Phasen laufen teilweise parallel. Woche 1 ist die Woche des Kick-offs, der Go-Live liegt in Woche 12, danach folgen zwei Wochen Begleitung bis zur Übergabe an Customer Success.</p>
+    </div>
+    <div class="gantt"><div class="g-in" id="gantt"></div></div>
+    <div class="ms-list" id="milestones"></div>
+    <p class="note" id="gnote">Planungsstand: Richtwerte auf Basis bisheriger Rollouts. Die konkreten Kalenderdaten legen wir gemeinsam nach dem Kick-off fest.</p>
+  </div>
+</section>
+
+<section class="alt" id="schulung">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ihr Schulungskonzept</span>
+      <h2>Drei Phasen, damit Wissen verankert bleibt.</h2>
+      <p>Unser Schulungskonzept orientiert sich an realen Arbeitsabläufen. Klicken Sie eine Phase und darin
+      die jeweiligen Bereiche auf, um die Inhalte im Detail zu sehen.</p>
+    </div>
+
+    <div class="accordion">
+
+      <details open>
+        <summary>
+          <div class="sum-left"><div class="sum-num">1</div><div><div class="sum-title">Vor-Ort-Schulung mit Demo-Fällen (vor Go-Live)</div><div class="sum-sub">Dauer: ca. 2 Std. · Praxisnahe Übungen &amp; Präsentation</div></div></div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="acc-body"><div class="acc-body-inner">
+          <p style="margin-bottom:18px;">Ziel: frühzeitige Vertrautheit mit elea, Ausrichtung der Arbeitsabläufe auf elea und weniger Anwenderfehler im späteren Echtbetrieb.</p>
+          <div class="role-accordion">
+            <details>
+              <summary><div class="sum-left"><div class="sum-num">L</div><div class="sum-title">Labore</div></div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="acc-body"><ul>
+                <li>Arbeitslisten, Rollen, Navigation, Konfiguration</li>
+                <li>Digitaler Pathologie-Workflow im Überblick</li>
+                <li>Probeneingang &amp; Registrierung (Barcodes, Zuweiserdaten, Auftragsprüfung, Kassettierung)</li>
+                <li>Makroprozesse: Diktat, Freitexte, Templates, Fotodokumentation, Review &amp; Freigabe</li>
+                <li>Histologieprozesse: Schnittanforderungen, Mikrotomie, Färbe-Tracking</li>
+                <li>Tracking &amp; Statuskontrolle über alle Stationen, Umgang mit Abweichungen, Dokumentation</li>
+              </ul></div>
+            </details>
+            <details>
+              <summary><div class="sum-left"><div class="sum-num">A</div><div class="sum-title">Ärztlicher Dienst</div></div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="acc-body"><ul>
+                <li>Arbeitslisten, Rollen, Navigation, Konfiguration</li>
+                <li>Makroskopie-Arbeitsplatz &amp; Kontrolle der makroskopischen Daten</li>
+                <li>Mikroskopie-Dokumentation, digitaler Viewer</li>
+                <li>Befundungsdiktat: Struktur, Freitexte, Templates, Tumorklassifikation, ICD-Codierung</li>
+                <li>Review- &amp; Freigabeprozess, Befundfreigabe &amp; Qualitätskontrolle</li>
+              </ul></div>
+            </details>
+            <details>
+              <summary><div class="sum-left"><div class="sum-num">S</div><div class="sum-title">Administration, Abrechnung &amp; Sekretariat</div></div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="acc-body"><ul>
+                <li>Arbeitslisten, Rollen, Navigation, Konfiguration</li>
+                <li>Patienten- &amp; Falldatenverwaltung, Protokolle &amp; Auftragsprüfung</li>
+                <li>Abrechnungslogik (GOÄ/EBM), Leistungserfassung, Zusatzleistungen</li>
+                <li>Export- &amp; Reportsystem, Rollen- &amp; Rechtevergabe</li>
+                <li>Kontrolle der Stammdaten, Datenqualität &amp; Plausibilitätsprüfungen</li>
+              </ul></div>
+            </details>
+          </div>
+          <p class="phase-why" style="margin-top:18px;">Hohe Lernwirksamkeit durch realitätsnahe Demo-Fälle, sichere Umgebung ohne Zeitdruck, Anpassung an Ihre individuellen Workflows und gesteigerte Akzeptanz im Team.</p>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left"><div class="sum-num">2</div><div><div class="sum-title">Begleitende Schulung während des Go-Live</div><div class="sum-sub">2–3 Tage/Woche, erste 2 Wochen · Live-Unterstützung vor Ort</div></div></div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="acc-body"><div class="acc-body-inner">
+          <p style="margin-bottom:18px;">Ziel: sicherer Einstieg in den Echtbetrieb, direkte Unterstützung in stressigen Live-Situationen und Minimierung von Risiken ab dem ersten Betriebstag.</p>
+          <div class="role-accordion">
+            <details>
+              <summary><div class="sum-left"><div class="sum-num">L</div><div class="sum-title">Labore</div></div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="acc-body"><ul>
+                <li>Live-Unterstützung &amp; Vertiefung der Phase-1-Inhalte</li>
+                <li>Begleitung im Probeneingang &amp; in der Makroskopie</li>
+                <li>Unterstützung bei Schnittanforderungen &amp; Färbungen</li>
+                <li>Live-Tracking, Problemlösung &amp; Optimierung der Arbeitsabläufe</li>
+              </ul></div>
+            </details>
+            <details>
+              <summary><div class="sum-left"><div class="sum-num">A</div><div class="sum-title">Ärztlicher Dienst</div></div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="acc-body"><ul>
+                <li>Live-Unterstützung &amp; Vertiefung der Phase-1-Inhalte</li>
+                <li>Begleitung der ersten Befundabläufe im Echtbetrieb</li>
+                <li>Unterstützung bei digitalen Befunden &amp; Klassifikationen</li>
+                <li>Überprüfung korrekter Datenübernahme aus Makro/Histo</li>
+              </ul></div>
+            </details>
+            <details>
+              <summary><div class="sum-left"><div class="sum-num">S</div><div class="sum-title">Administration, Abrechnung &amp; Sekretariat</div></div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="acc-body"><ul>
+                <li>Live-Unterstützung, Kontrolle der Echtfall-Anlage</li>
+                <li>Prüfung der Leistungs- &amp; Abrechnungsdaten</li>
+                <li>Unterstützung beim ersten Rechnungs-/Exportlauf</li>
+              </ul></div>
+            </details>
+          </div>
+          <p class="phase-why" style="margin-top:18px;">Der kritischste Moment ist der erste Tag des Echtbetriebs. Direkte Unterstützung vor Ort hilft, Fehler sofort zu erkennen, neue Prozesse unter realen Bedingungen zu festigen und Ihr Team gezielt zu entlasten.</p>
+        </div></div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="sum-left"><div class="sum-num">3</div><div><div class="sum-title">Individuelle Schulungen (Onboarding, Erweiterung, Auffrischung)</div><div class="sum-sub">Laufend · Online- oder Vor-Ort-Workshops</div></div></div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="acc-body"><div class="acc-body-inner">
+          <ul style="margin:0 0 16px;padding-left:18px;color:var(--gray);font-size:14.5px;">
+            <li>Neue Mitarbeitende schnell arbeitsfähig machen</li>
+            <li>Schulung bei größeren Updates oder neuen Modulen</li>
+            <li>Rollenspezifische Schulungen &amp; Schwerpunkttrainings (z. B. Probenannahme, Befundung, Abrechnung)</li>
+          </ul>
+          <p class="phase-why">Empfehlung: Refresh-Schulung 3–6 Monate nach Go-Live, um dem typischen Wissenserosions-Effekt vorzubeugen und Effizienz langfristig zu sichern.</p>
+        </div></div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="grid grid-2">
+      <div>
+        <div class="section-head" style="margin-bottom:28px;">
+          <span class="eyebrow">Projektteam</span>
+          <h2>Ihr Ansprechpartner bei elea.</h2>
+        </div>
+        <div class="card team-card">
+          <div class="avatar">SE</div>
+          <div>
+            <h3>Sven Ernst</h3>
+            <p style="margin-top:4px;">Projekt Manager / Customer Success Management</p>
+            <p style="margin-top:8px;"><a href="mailto:sven@elea.health" style="color:var(--navy);font-weight:600;">sven@elea.health</a></p>
+            <p style="margin-top:4px;"><a href="tel:+4915562736207" style="color:var(--navy);font-weight:600;">+49 155 62736207</a></p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-head" style="margin-bottom:28px;">
+          <span class="eyebrow">Kommunikation</span>
+          <h2>So arbeiten wir zusammen.</h2>
+        </div>
+        <ul class="commlist">
+          <li><span class="dot2"></span> Mailverkehr mit dem Präfix „elea Rollout – …“ im Betreff</li>
+          <li><span class="dot2"></span> Wöchentliches Status-Meeting mit dem Projektteam des Instituts</li>
+          <li><span class="dot2"></span> Geteilte Aufgabenliste für Transparenz auf beiden Seiten</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="support">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Support</span>
+      <h2>Auch nach dem Go-Live an Ihrer Seite.</h2>
+    </div>
+    <div class="support-grid">
+      <div class="hotline">
+        <span class="eyebrow">Service-Hotline</span>
+        <div class="num">0800 / 2830055</div>
+        <div class="hours">Montag – Freitag, 06:00 – 18:00 Uhr (außer an gesetzlichen Feiertagen)</div>
+      </div>
+      <div class="card">
+        <div class="icon-badge">🎫</div>
+        <h3>Service-Ticket 24/7</h3>
+        <p>Über den Service-Button direkt in der elea App erreichen Sie uns jederzeit – wir melden uns zeitnah zurück.</p>
+        <hr style="border:none;border-top:0.8px solid var(--border);margin:18px 0;">
+        <div class="icon-badge">📘</div>
+        <h3>Handbuch in der App</h3>
+        <p>Das vollständige elea Handbuch rufen Sie direkt in der App auf.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Nächste Schritte</span>
+      <h2>Das steht als Nächstes an.</h2>
+      <p>Zum Abhaken anklicken.</p>
+    </div>
+    <ul class="steps">
+      <li><label style="display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;"><input type="checkbox"><span class="check"></span><span class="label">Vervollständigung des Projektteams</span></label></li>
+      <li><label style="display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;"><input type="checkbox"><span class="check"></span><span class="label">Detaillierung des Projektplans</span></label></li>
+      <li><label style="display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;"><input type="checkbox"><span class="check"></span><span class="label">Einrichtung eines geteilten Projektlaufwerks</span></label></li>
+      <li><label style="display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;"><input type="checkbox"><span class="check"></span><span class="label">Priorisierung der Aufgaben</span></label></li>
+      <li><label style="display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;"><input type="checkbox"><span class="check"></span><span class="label">Detail-Meeting zur Einsender-Anbindung</span></label></li>
+      <li><label style="display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;"><input type="checkbox"><span class="check"></span><span class="label">Detail-Meeting zur Integration der Peripheriegeräte</span></label></li>
+      <li><label style="display:flex;align-items:center;gap:14px;width:100%;cursor:pointer;"><input type="checkbox"><span class="check"></span><span class="label">Detail-Meeting zur Datenmigration (Laborkonfiguration, Einsender-Daten, Fall-Daten)</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <svg class="logo-svg" width="107" height="40" viewBox="0 0 107 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30.7764 14.6064C33.0162 14.6064 34.8366 15.0335 36.3965 15.8867C37.9565 16.74 39.1499 17.9736 39.9766 19.5869C40.8032 21.2002 41.2168 23.1004 41.2168 25.2871V26.5273H26.3584C26.4484 27.3369 26.6392 28.0301 26.9365 28.6064C27.3632 29.4331 27.9568 30.0401 28.7168 30.4268C29.4768 30.8134 30.3101 31.0068 31.2168 31.0068C31.9899 31.0068 32.6631 30.8935 33.2363 30.667C33.8097 30.4403 34.2839 30.1204 34.6572 29.707C35.0304 29.2938 35.2837 28.847 35.417 28.3672H41.0967C40.8567 29.7804 40.3103 31.0471 39.457 32.167C38.6037 33.287 37.47 34.1666 36.0566 34.8066C34.6433 35.4466 32.99 35.7666 31.0967 35.7666C28.7767 35.7666 26.8168 35.3201 25.2168 34.4268C23.6168 33.5334 22.3833 32.2865 21.5166 30.6865C20.6501 29.0866 20.2168 27.2468 20.2168 25.167C20.2168 23.087 20.6304 21.2537 21.457 19.667C22.2836 18.0804 23.4834 16.8406 25.0566 15.9473C26.6299 15.054 28.5366 14.6065 30.7764 14.6064ZM65.2959 14.6064C67.5355 14.6065 69.3552 15.0336 70.915 15.8867C72.475 16.74 73.6685 17.9736 74.4951 19.5869C75.3218 21.2002 75.7354 23.1004 75.7354 25.2871V26.5273H60.877C60.967 27.3369 61.1577 28.0301 61.4551 28.6064C61.8817 29.4331 62.4754 30.0401 63.2354 30.4268C63.9953 30.8134 64.8287 31.0068 65.7354 31.0068C66.5087 31.0068 67.1825 30.8937 67.7559 30.667C68.3291 30.4403 68.8025 30.1203 69.1758 29.707C69.549 29.2938 69.8022 28.8471 69.9355 28.3672H75.6152C75.3752 29.7804 74.8289 31.0471 73.9756 32.167C73.1223 33.287 71.9885 34.1666 70.5752 34.8066C69.1619 35.4466 67.5085 35.7666 65.6152 35.7666C63.2953 35.7666 61.3353 35.3201 59.7354 34.4268C58.1354 33.5334 56.9018 32.2865 56.0352 30.6865C55.1687 29.0866 54.7354 27.2468 54.7354 25.167C54.7354 23.087 55.1489 21.2537 55.9756 19.667C56.8022 18.0804 58.002 16.8406 59.5752 15.9473C61.1485 15.0539 63.0559 14.6064 65.2959 14.6064ZM87.2158 14.6064C88.5489 14.6065 89.7221 14.8668 90.7354 15.3867C91.7486 15.9067 92.5892 16.6331 93.2559 17.5664C93.4114 17.7842 93.5572 18.0123 93.6953 18.249V15.0068H99.5752V35.2871H93.6953V32.1475C93.1796 33.0306 92.5406 33.7641 91.7754 34.3467C90.6022 35.2399 89.1224 35.6864 87.3359 35.6865C86.0028 35.6865 84.7823 35.4405 83.6758 34.9473C82.5692 34.454 81.6154 33.7337 80.8154 32.7871C80.0154 31.8404 79.3951 30.7201 78.9551 29.4268C78.5151 28.1335 78.2959 26.7002 78.2959 25.127C78.2959 23.0203 78.6684 21.1798 79.415 19.6064C80.1617 18.0332 81.2091 16.8067 82.5557 15.9268C83.9023 15.0468 85.4559 14.6064 87.2158 14.6064ZM51.1357 35.2871H44.8154V5.04688H51.1357V35.2871ZM89.0557 19.5664C88.2024 19.5664 87.4492 19.7805 86.7959 20.207C86.1426 20.6337 85.6354 21.2602 85.2754 22.0869C84.9154 22.9136 84.7354 23.927 84.7354 25.127C84.7354 26.3268 84.9155 27.3466 85.2754 28.1865C85.6354 29.0265 86.1426 29.6664 86.7959 30.1064C87.4492 30.5464 88.2024 30.7666 89.0557 30.7666C89.9356 30.7666 90.7022 30.5464 91.3555 30.1064C92.0087 29.6664 92.515 29.0264 92.875 28.1865C93.235 27.3466 93.415 26.3269 93.415 25.127C93.415 24.2203 93.3152 23.4199 93.1152 22.7266C92.9153 22.0336 92.6156 21.4538 92.2158 20.9873C91.8159 20.5207 91.3558 20.1668 90.8359 19.9268C90.316 19.6868 89.7222 19.5664 89.0557 19.5664ZM30.9766 18.9268C30.0967 18.9268 29.3033 19.1274 28.5967 19.5273C27.8902 19.9273 27.3303 20.5603 26.917 21.4268C26.7086 21.8637 26.5535 22.3773 26.4502 22.9668H35.5303C35.4311 22.4049 35.2748 21.8981 35.0566 21.4473C34.6566 20.6206 34.1103 19.9931 33.417 19.5664C32.7237 19.1398 31.9099 18.9268 30.9766 18.9268ZM65.4951 18.9268C64.6153 18.9268 63.8218 19.1274 63.1152 19.5273C62.4088 19.9273 61.8488 20.5603 61.4355 21.4268C61.2271 21.8637 61.0721 22.3773 60.9688 22.9668H70.0488C69.9497 22.4049 69.7933 21.8982 69.5752 21.4473C69.1752 20.6206 68.6289 19.9931 67.9355 19.5664C67.2422 19.1398 66.4284 18.9268 65.4951 18.9268Z" fill="#024059"/>
+            <path class="dot-path" d="M15.1124 21.3481C15.5777 20.6215 16.544 20.4092 17.2706 20.8744C17.9972 21.3397 18.2093 22.306 17.7443 23.0326C17.2789 23.7593 16.3117 23.9716 15.5851 23.5063C14.8587 23.0409 14.6472 22.0746 15.1124 21.3481ZM7.56945 17.8754C8.46809 16.4717 10.3358 16.0627 11.7384 16.9623C13.1424 17.861 13.5525 19.7296 12.6525 21.1323C11.7537 22.5361 9.88513 22.9453 8.48253 22.0453C7.07863 21.1466 6.66947 19.278 7.56945 17.8754ZM14.9191 14.1235C15.8178 12.7198 17.6855 12.3106 19.088 13.2104C20.492 14.109 20.901 15.9767 20.0011 17.3793C19.1024 18.7833 17.2348 19.1933 15.8321 18.2934C14.4281 17.3947 14.0191 15.5261 14.9191 14.1235ZM8.10656 9.76116C9.00522 8.35716 10.8738 7.94807 12.2765 8.84807C13.6802 9.7468 14.0894 11.6145 13.1896 13.017C12.2909 14.421 10.4233 14.83 9.02062 13.9301C7.61667 13.0315 7.20669 11.1638 8.10656 9.76116ZM21.8243 11.3647C22.2897 10.6384 23.256 10.4269 23.9825 10.892C24.7091 11.3573 24.9214 12.3236 24.4562 13.0502C23.9909 13.7768 23.0246 13.9889 22.298 13.5239C21.5713 13.0585 21.359 12.0913 21.8243 11.3647ZM15.4161 5.62346C16.3148 4.21974 18.1825 3.81072 19.5851 4.71038C20.9889 5.60895 21.3988 7.47671 20.4991 8.87932C19.6005 10.2833 17.7319 10.6934 16.3292 9.79338C14.9253 8.89469 14.5161 7.02609 15.4161 5.62346Z" fill="#73CAC4"/>
+          </svg>
+        </div>
+        <p style="margin-top:10px;max-width:320px;">Rollout-Portal für das MVZ HistoDerm Nord GmbH, Großer Sand 52, 25436 Uetersen.</p>
+      </div>
+      <div>
+        <p style="font-size:13px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px;color:var(--gray);">Kontakt</p>
+        <p><a href="mailto:support@elea.health">support@elea.health</a></p>
+        <p style="margin-top:6px;">0800 / 2830055</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Elea.ai GmbH · Interne Rollout-Seite, nicht öffentlich.</span>
+      <span>Stand: 18.12.2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  // Kick-off-Datum eintragen (JJJJ-MM-TT), dann zeigt die Seite Kalenderdaten statt nur Wochen.
+  const KICKOFF = '';
+  const W = 14;
+  const phases = [
+    ['Kick-off & Grundlagen', 1, 3, '#024059'],
+    ['Hardware & Peripheriegeräte', 1, 11, '#3E96A8'],
+    ['HL7- & elektronische Schnittstellen', 1, 11, '#0F7F95'],
+    ['Kundenspezifische Konfiguration', 2, 11, '#79B3C1'],
+    ['Abrechnung', 3, 11, '#1F6F69'],
+    ['Altdatenmigration', 1, 14, '#43A198'],
+    ['Schulung & Go-Live', 9, 14, '#73CAC4']
+  ];
+  const ms = [
+    [1, 'Kick-off'],
+    [9, 'Schnittstellen-Deadline & E2E-Test'],
+    [10, 'Komplettdurchlauf A–Z & Vor-Ort-Schulungen'],
+    [11, 'Go/No-Go-Entscheidung'],
+    [12, 'Go-Live', true],
+    [14, 'Übergabe an Customer Success']
+  ];
+  let start = null;
+  if (KICKOFF) { const [y, m, d] = KICKOFF.split('-').map(Number); start = new Date(y, m - 1, d); start.setDate(start.getDate() - ((start.getDay() + 6) % 7)); }
+  const fmt = d => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  const wk = n => { if (!start) return ''; const d = new Date(start); d.setDate(d.getDate() + (n - 1) * 7); return fmt(d); };
+  const pos = (a, b) => `left:${(a - 1) / W * 100}%;width:${(b - a + 1) / W * 100}%`;
+  const head = `<div class="g-row g-head"><div class="g-name">Woche</div><div class="g-track">${Array.from({ length: W }, (_, i) => `<span>${i + 1}${start ? '<br>' + wk(i + 1) : ''}</span>`).join('')}</div></div>`;
+  const msLines = `<div class="g-ov">${ms.map(([w, , live], i) => `<span class="g-ms${live ? ' live' : ''}" style="left:${(w - 0.5) / W * 100}%"><em>${i + 1}</em></span>`).join('')}</div>`;
+  const rows = phases.map(([n, a, b, c], i) => `<div class="g-row"><div class="g-name"><span class="g-dot" style="background:${c}"></span>${i + 1}. ${n}<small>Woche ${a}–${b}${start ? ' · ' + wk(a) + '–' + wk(b) : ''}</small></div><div class="g-track"><span class="g-bar" style="${pos(a, b)};--c:${c}"></span></div></div>`).join('');
+  document.getElementById('gantt').innerHTML = head + rows + msLines;
+  document.getElementById('milestones').innerHTML = ms.map(([w, t, live], i) => `<div class="ms${live ? ' live' : ''}"><i>${i + 1}</i><b>Woche ${w}${start ? ' · ' + wk(w) : ''}</b><span>${t}</span></div>`).join('');
+  if (start) {
+    document.querySelectorAll('.subtask-list li[data-w]').forEach(li => { const [a, b] = li.dataset.w.split('-').map(Number); li.querySelector('.when').title = a === b ? 'ab ' + wk(a) : wk(a) + ' – ' + wk(b); });
+    document.getElementById('gnote').textContent = 'Kalenderdaten ab Kick-off-Woche ' + wk(1) + '. Änderungen stimmen wir im wöchentlichen Status-Meeting ab.';
+  }
+}
+</script>
+</body>
+</html>
